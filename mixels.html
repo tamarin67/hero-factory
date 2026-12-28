@@ -94,20 +94,11 @@ select option { background: #1a1e2a; }
 .buy-links { display: flex; gap: 5px; }
 .btn-buy { flex: 1; font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 6px; border-radius: var(--radius-sm); cursor: pointer; border: 0.5px solid var(--border); background: transparent; color: var(--accent); text-decoration: none; text-align: center; transition: all 0.15s; display: block; }
 .btn-buy:hover { border-color: var(--wave-color, var(--accent)); color: var(--wave-color, var(--accent)); background: rgba(251,146,60,0.06); }
-
-/* –– INSTRUCTIONS PANEL –– */
-.instructions-toggle {
-width: 100%; display: flex; align-items: center; justify-content: space-between;
-font-family: ‘Rajdhani’, sans-serif; font-size: 10px; font-weight: 600;
-letter-spacing: 0.1em; text-transform: uppercase;
-color: rgba(255,255,255,0.45); background: none; border: none;
-border-top: 0.5px solid var(–border); padding: 6px 0 0;
-cursor: pointer; transition: color 0.15s; user-select: none; margin-top: 2px;
-}
+.instructions-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; font-family: 'Rajdhani', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.45); background: none; border: none; border-top: 0.5px solid var(--border); padding: 6px 0 0; cursor: pointer; transition: color 0.15s; user-select: none; margin-top: 2px; }
 .instructions-toggle svg { color: rgba(255,255,255,0.45); transition: color 0.15s; }
-.instructions-toggle:hover { color: var(–instr-color, var(–accent)); }
-.instructions-toggle:hover .instr-icon { color: var(–instr-color, var(–accent)); }
-.instructions-toggle.open { color: var(–instr-color, var(–accent)) !important; }
+.instructions-toggle:hover { color: var(--instr-color, var(--accent)); }
+.instructions-toggle:hover .instr-icon { color: var(--instr-color, var(--accent)); }
+.instructions-toggle.open { color: var(--instr-color, var(--accent)) !important; }
 .instructions-toggle:not(.open) { color: rgba(255,255,255,0.45) !important; }
 .instructions-toggle:not(.open) svg { color: rgba(255,255,255,0.45) !important; }
 .instr-label { display: flex; align-items: center; gap: 5px; }
@@ -118,33 +109,42 @@ cursor: pointer; transition: color 0.15s; user-select: none; margin-top: 2px;
 .instructions-panel.open { grid-template-rows: 1fr; }
 .instructions-inner { overflow: hidden; }
 .instructions-content { padding-top: 8px; display: flex; flex-direction: column; gap: 5px; }
-.btn-instr { display: flex; align-items: center; gap: 6px; width: 100%; font-family: ‘Rajdhani’, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 6px 8px; border-radius: var(–radius-sm); cursor: pointer; border: 0.5px solid rgba(251,146,60,0.15); background: rgba(251,146,60,0.04); color: var(–instr-color, var(–accent)); text-decoration: none; transition: all 0.15s; }
+.btn-instr { display: flex; align-items: center; gap: 6px; width: 100%; font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 6px 8px; border-radius: var(--radius-sm); cursor: pointer; border: 0.5px solid rgba(251,146,60,0.15); background: rgba(251,146,60,0.04); color: var(--instr-color, var(--accent)); text-decoration: none; transition: all 0.15s; }
 .btn-instr:hover { border-color: rgba(251,146,60,0.35); background: rgba(251,146,60,0.1); color: #fff; }
 .btn-instr svg { width: 11px; height: 11px; flex-shrink: 0; fill: currentColor; opacity: 0.7; }
-.instr-note { font-family: ‘Share Tech Mono’, monospace; font-size: 9px; color: var(–text4); line-height: 1.5; padding: 0 2px; }
-
-/* –– IMAGE PANEL –– */
-.img-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; font-family: ‘Rajdhani’, sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.45); background: none; border: none; border-top: 0.5px solid var(–border); padding: 6px 0 0; cursor: pointer; transition: color 0.15s; user-select: none; margin-top: 2px; }
+.instr-note { font-family: 'Share Tech Mono', monospace; font-size: 9px; color: var(--text4); line-height: 1.5; padding: 0 2px; }
+.img-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; font-family: 'Rajdhani', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.45); background: none; border: none; border-top: 0.5px solid var(--border); padding: 6px 0 0; cursor: pointer; transition: color 0.15s; user-select: none; margin-top: 2px; }
 .img-toggle svg { color: rgba(255,255,255,0.45); transition: color 0.15s; }
-.img-toggle:hover { color: var(–accent); }
+.img-toggle:hover { color: var(--accent); }
 .img-chevron { width: 10px; height: 10px; transition: transform 0.2s ease; flex-shrink: 0; }
 .img-toggle.open .img-chevron { transform: rotate(180deg); }
 .img-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.25s ease; }
 .img-panel.open { grid-template-rows: 1fr; }
 .img-inner { overflow: hidden; }
 .img-content { padding-top: 8px; }
-.set-img { width: 100%; border-radius: var(–radius-sm); display: block; background: var(–bg4); border: 0.5px solid var(–border); min-height: 80px; object-fit: contain; cursor: zoom-in; }
-.img-error { font-family: ‘Share Tech Mono’, monospace; font-size: 9px; color: var(–text4); text-align: center; padding: 16px 0 8px; }
-
-/* –– LIGHTBOX –– */
+.set-img { width: 100%; border-radius: var(--radius-sm); display: block; background: var(--bg4); border: 0.5px solid var(--border); min-height: 80px; object-fit: contain; cursor: zoom-in; }
+.img-error { font-family: 'Share Tech Mono', monospace; font-size: 9px; color: var(--text4); text-align: center; padding: 16px 0 8px; }
 .lightbox { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.96); z-index: 9999; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; overflow: hidden; }
 .lightbox.active { display: flex; }
-.lightbox-img { max-width: 100%; max-height: 90vh; object-fit: contain; border-radius: var(–radius); cursor: zoom-out; }
-.lightbox-name { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); font-family: ‘Rajdhani’, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(–text2); background: rgba(0,0,0,0.6); padding: 6px 14px; border-radius: 20px; white-space: nowrap; }
-.empty { text-align: center; padding: 4rem 2rem; color: var(–accent); font-size: 14px; font-family: ‘Rajdhani’, sans-serif; letter-spacing: 0.05em; }
+.lightbox-img { max-width: 100%; max-height: 90vh; object-fit: contain; border-radius: var(--radius); cursor: zoom-out; }
+.lightbox-name { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); font-family: 'Rajdhani', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text2); background: rgba(0,0,0,0.6); padding: 6px 14px; border-radius: 20px; white-space: nowrap; }
+.empty { text-align: center; padding: 4rem 2rem; color: var(--accent); font-size: 14px; font-family: 'Rajdhani', sans-serif; letter-spacing: 0.05em; }
 @media (max-width: 480px) { .stat-bar { grid-template-columns: repeat(2, minmax(0,1fr)); } .grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } .header-right { display: none; } .results-count { display: none; } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 .card { animation: fadeUp 0.25s ease both; }
+
+/* ---- TRANSFER PANEL ---- */
+.transfer-panel { background: var(--bg3); border: 0.5px solid var(--border2); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; display: none; flex-direction: column; gap: 12px; }
+.transfer-panel.open { display: flex; }
+.transfer-title { font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text3); }
+.transfer-row { display: flex; gap: 8px; align-items: stretch; }
+.transfer-code { flex: 1; height: 36px; background: var(--bg4); border: 0.5px solid var(--border2); border-radius: var(--radius-sm); color: var(--text); font-family: 'Share Tech Mono', monospace; font-size: 11px; padding: 0 10px; outline: none; transition: border-color 0.15s; }
+.transfer-code:focus { border-color: var(--border3); }
+.btn-transfer { font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0 14px; border-radius: var(--radius-sm); cursor: pointer; border: 0.5px solid var(--border2); background: var(--bg4); color: var(--text2); transition: all 0.15s; white-space: nowrap; height: 36px; }
+.btn-transfer:hover { border-color: var(--border3); color: var(--text); }
+.btn-transfer.success { border-color: rgba(134,239,172,0.4); color: #86EFAC; background: rgba(134,239,172,0.08); }
+.btn-transfer.error   { border-color: rgba(240,149,149,0.4); color: #F09595; background: rgba(240,149,149,0.08); }
+.transfer-note { font-family: 'Share Tech Mono', monospace; font-size: 9px; color: var(--text4); line-height: 1.5; }
 </style>
 
 </head>
@@ -169,7 +169,28 @@ cursor: pointer; transition: color 0.15s; user-select: none; margin-top: 2px;
     <div class="tab" onclick="setView('owned')">Owned</div>
     <div class="tab" onclick="setView('missing')">Missing</div>
     <div class="tab wish-tab" onclick="setView('wishlist')">Wishlist</div>
+    <div class="tab" onclick="toggleTransfer()" id="transferTab">&#x21C4; Transfer</div>
   </div>
+
+  <div class="transfer-panel" id="transferPanel">
+    <div class="transfer-title">Export / Import Collection</div>
+    <div>
+      <div class="transfer-title" style="margin-bottom:6px;opacity:0.6">Export</div>
+      <div class="transfer-row">
+        <input class="transfer-code" id="exportCode" readonly placeholder="Click Export to generate code..." />
+        <button class="btn-transfer" id="exportBtn" onclick="doExport()">Export</button>
+      </div>
+    </div>
+    <div>
+      <div class="transfer-title" style="margin-bottom:6px;opacity:0.6">Import</div>
+      <div class="transfer-row">
+        <input class="transfer-code" id="importCode" placeholder="Paste code here..." />
+        <button class="btn-transfer" id="importBtn" onclick="doImport()">Import</button>
+      </div>
+    </div>
+    <div class="transfer-note">Export generates a code from your current collection. Paste it on another device to transfer your progress. Importing will overwrite existing data.</div>
+  </div>
+
   <div class="filters">
     <div class="search-wrap">
       <svg viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398l3.85 3.85a1 1 0 0 0 1.415-1.415l-3.868-3.833zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>
@@ -422,6 +443,45 @@ function setView(v) {
     el.classList.toggle('active', ['all','owned','missing','wishlist'][i] === v);
   });
   applyFilters();
+}
+function toggleTransfer() {
+  const panel = document.getElementById('transferPanel');
+  const tab   = document.getElementById('transferTab');
+  const open  = panel.classList.toggle('open');
+  tab.classList.toggle('active', open);
+  if (!open) { document.getElementById('exportCode').value = ''; document.getElementById('importCode').value = ''; }
+}
+function doExport() {
+  const data = { owned: [...owned], wish: [...wishlist] };
+  const code = btoa(JSON.stringify(data));
+  const el = document.getElementById('exportCode');
+  el.value = code;
+  el.select();
+  el.setSelectionRange(0, 99999);
+  navigator.clipboard.writeText(code).catch(() => {});
+  const btn = document.getElementById('exportBtn');
+  btn.textContent = 'Copied!';
+  btn.classList.add('success');
+  setTimeout(() => { btn.textContent = 'Export'; btn.classList.remove('success'); }, 2000);
+}
+function doImport() {
+  const code = document.getElementById('importCode').value.trim();
+  const btn  = document.getElementById('importBtn');
+  try {
+    const data = JSON.parse(atob(code));
+    if (!Array.isArray(data.owned) || !Array.isArray(data.wish)) throw new Error();
+    owned    = new Set(data.owned);
+    wishlist = new Set(data.wish);
+    save();
+    applyFilters();
+    btn.textContent = 'Imported!';
+    btn.classList.add('success');
+    setTimeout(() => { btn.textContent = 'Import'; btn.classList.remove('success'); }, 2000);
+  } catch(e) {
+    btn.textContent = 'Invalid code';
+    btn.classList.add('error');
+    setTimeout(() => { btn.textContent = 'Import'; btn.classList.remove('error'); }, 2000);
+  }
 }
 function blUrl(id) { return 'https://www.bricklink.com/v2/catalog/catalogitem.page?S=' + id + '-1'; }
 function ebayUrl(name, id) { return 'https://www.ebay.co.uk/sch/i.html?_nkw=' + encodeURIComponent('lego mixels ' + id + ' ' + name); }
