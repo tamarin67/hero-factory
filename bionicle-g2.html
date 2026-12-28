@@ -707,6 +707,19 @@ select option { background: #1a1e2a; }
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
 }
+
+/* ---- TRANSFER PANEL ---- */
+.transfer-panel { background: var(--bg3); border: 0.5px solid var(--border2); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; display: none; flex-direction: column; gap: 12px; }
+.transfer-panel.open { display: flex; }
+.transfer-title { font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text3); }
+.transfer-row { display: flex; gap: 8px; align-items: stretch; }
+.transfer-code { flex: 1; height: 36px; background: var(--bg4); border: 0.5px solid var(--border2); border-radius: var(--radius-sm); color: var(--text); font-family: 'Share Tech Mono', monospace; font-size: 11px; padding: 0 10px; outline: none; transition: border-color 0.15s; }
+.transfer-code:focus { border-color: var(--border3); }
+.btn-transfer { font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0 14px; border-radius: var(--radius-sm); cursor: pointer; border: 0.5px solid var(--border2); background: var(--bg4); color: var(--text2); transition: all 0.15s; white-space: nowrap; height: 36px; }
+.btn-transfer:hover { border-color: var(--border3); color: var(--text); }
+.btn-transfer.success { border-color: rgba(134,239,172,0.4); color: #86EFAC; background: rgba(134,239,172,0.08); }
+.btn-transfer.error   { border-color: rgba(240,149,149,0.4); color: #F09595; background: rgba(240,149,149,0.08); }
+.transfer-note { font-family: 'Share Tech Mono', monospace; font-size: 9px; color: var(--text4); line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -735,6 +748,26 @@ select option { background: #1a1e2a; }
     <div class="tab" onclick="setView('owned')">Owned</div>
     <div class="tab" onclick="setView('missing')">Missing</div>
     <div class="tab wish-tab" onclick="setView('wishlist')">Wishlist</div>
+    <div class="tab" onclick="toggleTransfer()" id="transferTab">&#x21C4; Transfer</div>
+  </div>
+
+  <div class="transfer-panel" id="transferPanel">
+    <div class="transfer-title">Export / Import Collection</div>
+    <div>
+      <div class="transfer-title" style="margin-bottom:6px;opacity:0.6">Export</div>
+      <div class="transfer-row">
+        <input class="transfer-code" id="exportCode" readonly placeholder="Click Export to generate code..." />
+        <button class="btn-transfer" id="exportBtn" onclick="doExport()">Export</button>
+      </div>
+    </div>
+    <div>
+      <div class="transfer-title" style="margin-bottom:6px;opacity:0.6">Import</div>
+      <div class="transfer-row">
+        <input class="transfer-code" id="importCode" placeholder="Paste code here..." />
+        <button class="btn-transfer" id="importBtn" onclick="doImport()">Import</button>
+      </div>
+    </div>
+    <div class="transfer-note">Export generates a code from your current collection. Paste it on another device to transfer your progress. Importing will overwrite existing data.</div>
   </div>
 
   <div class="filters">
@@ -823,7 +856,7 @@ const SETS = [
   {id:"70792",name:"Skull Slicer",wave:1,wn:"Masters",year:2015,type:"Villain",rarity:"Common",pieces:100,price:"£12–25",chars:["Skull Slicer"]},
   {id:"70793",name:"Skull Basher",wave:1,wn:"Masters",year:2015,type:"Villain",rarity:"Uncommon",pieces:119,price:"£18–38",chars:["Skull Basher"]},
   {id:"70794",name:"Skull Scorpio",wave:1,wn:"Masters",year:2015,type:"Villain",rarity:"Uncommon",pieces:143,price:"£18–38",chars:["Skull Scorpio"]},
-  {id:"70795",name:"Mask Maker vs. Skull Grinder",wave:1,wn:"Masters",year:2015,type:"Villain",rarity:"Rare",pieces:145,price:"£25–55",chars:["Skull Grinder","Ekimu"]},
+  {id:"70795",name:"Mask Maker vs. Skull Grinder",wave:1,wn:"Masters",year:2015,type:"Combiner",rarity:"Rare",pieces:145,price:"£25–55",chars:["Skull Grinder","Ekimu"]},
 
   // ── WAVE 2 — 2016 ──────────────────────────────────────────────────────────
   // Elemental Creatures (Melum has no standalone set — comes with 71311)
@@ -842,7 +875,7 @@ const SETS = [
   // Villain / Hunter
   {id:"71310",name:"Umarak the Hunter",wave:2,wn:"Uniters",year:2016,type:"Villain",rarity:"Uncommon",pieces:172,price:"£20–45",chars:["Umarak"]},
   // Summer wave
-  {id:"71312",name:"Ekimu the Mask Maker",wave:2,wn:"Uniters",year:2016,type:"Villain",rarity:"Uncommon",pieces:174,price:"£20–45",chars:["Ekimu"]},
+  {id:"71312",name:"Ekimu the Mask Maker",wave:2,wn:"Uniters",year:2016,type:"Toa",rarity:"Uncommon",pieces:174,price:"£20–45",chars:["Ekimu"]},
   {id:"71313",name:"Lava Beast",wave:2,wn:"Uniters",year:2016,type:"Villain",rarity:"Uncommon",pieces:139,price:"£18–38",chars:["Umarak"]},
   {id:"71314",name:"Storm Beast",wave:2,wn:"Uniters",year:2016,type:"Villain",rarity:"Uncommon",pieces:133,price:"£18–38",chars:["Umarak"]},
   {id:"71315",name:"Quake Beast",wave:2,wn:"Uniters",year:2016,type:"Villain",rarity:"Uncommon",pieces:131,price:"£18–38",chars:["Umarak"]},
@@ -1159,6 +1192,48 @@ function closeLightbox() {
 }
 
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+function toggleTransfer() {
+  const panel = document.getElementById('transferPanel');
+  const tab   = document.getElementById('transferTab');
+  const open  = panel.classList.toggle('open');
+  tab.classList.toggle('active', open);
+  if (!open) { document.getElementById('exportCode').value = ''; document.getElementById('importCode').value = ''; }
+}
+
+function doExport() {
+  const data = { owned: [...owned], wish: [...wishlist] };
+  const code = btoa(JSON.stringify(data));
+  const el = document.getElementById('exportCode');
+  el.value = code;
+  el.select();
+  el.setSelectionRange(0, 99999);
+  navigator.clipboard.writeText(code).catch(() => {});
+  const btn = document.getElementById('exportBtn');
+  btn.textContent = 'Copied!';
+  btn.classList.add('success');
+  setTimeout(() => { btn.textContent = 'Export'; btn.classList.remove('success'); }, 2000);
+}
+
+function doImport() {
+  const code = document.getElementById('importCode').value.trim();
+  const btn  = document.getElementById('importBtn');
+  try {
+    const data = JSON.parse(atob(code));
+    if (!Array.isArray(data.owned) || !Array.isArray(data.wish)) throw new Error();
+    owned    = new Set(data.owned);
+    wishlist = new Set(data.wish);
+    save();
+    applyFilters();
+    btn.textContent = 'Imported!';
+    btn.classList.add('success');
+    setTimeout(() => { btn.textContent = 'Import'; btn.classList.remove('success'); }, 2000);
+  } catch(e) {
+    btn.textContent = 'Invalid code';
+    btn.classList.add('error');
+    setTimeout(() => { btn.textContent = 'Import'; btn.classList.remove('error'); }, 2000);
+  }
+}
 
 load();
 applyFilters();
