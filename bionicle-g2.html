@@ -449,7 +449,6 @@ select option { background: #1a1e2a; }
 .t-protector  { background: var(--teal-dim);   color: var(--teal-text); }
 .t-villain    { background: var(--red-dim);    color: var(--red-text); }
 .t-creature   { background: var(--purple-dim); color: var(--purple-text); }
-.t-combiner   { background: var(--pink-dim);   color: var(--pink-text); }
 .t-accessory  { background: rgba(100,100,100,0.15); color: #CBD5E1; }
 .t-pieces     { background: rgba(125,211,252,0.07); color: var(--accent); }
 
@@ -794,7 +793,6 @@ select option { background: #1a1e2a; }
       <option value="Protector">Protector</option>
       <option value="Villain">Villain</option>
       <option value="Creature">Creature</option>
-      <option value="Combiner">Combiner</option>
       <option value="Accessory">Accessory</option>
     </select>
     <select id="charFilter" onchange="applyFilters()">
@@ -856,7 +854,7 @@ const SETS = [
   {id:"70792",name:"Skull Slicer",wave:1,wn:"Masters",year:2015,type:"Villain",rarity:"Common",pieces:100,price:"£12–25",chars:["Skull Slicer"]},
   {id:"70793",name:"Skull Basher",wave:1,wn:"Masters",year:2015,type:"Villain",rarity:"Uncommon",pieces:119,price:"£18–38",chars:["Skull Basher"]},
   {id:"70794",name:"Skull Scorpio",wave:1,wn:"Masters",year:2015,type:"Villain",rarity:"Uncommon",pieces:143,price:"£18–38",chars:["Skull Scorpio"]},
-  {id:"70795",name:"Mask Maker vs. Skull Grinder",wave:1,wn:"Masters",year:2015,type:"Combiner",rarity:"Rare",pieces:145,price:"£25–55",chars:["Skull Grinder","Ekimu"]},
+  {id:"70795",name:"Mask Maker vs. Skull Grinder",wave:1,wn:"Masters",year:2015,type:"Villain",rarity:"Rare",pieces:145,price:"£25–55",chars:["Skull Grinder","Ekimu"]},
 
   // ── WAVE 2 — 2016 ──────────────────────────────────────────────────────────
   // Elemental Creatures (Melum has no standalone set — comes with 71311)
@@ -871,7 +869,7 @@ const SETS = [
   {id:"71307",name:"Gali — Uniter of Water",wave:2,wn:"Uniters",year:2016,type:"Toa",rarity:"Uncommon",pieces:87,price:"£15–30",chars:["Gali"]},
   {id:"71308",name:"Tahu — Uniter of Fire",wave:2,wn:"Uniters",year:2016,type:"Toa",rarity:"Uncommon",pieces:85,price:"£15–30",chars:["Tahu"]},
   {id:"71309",name:"Onua — Uniter of Earth",wave:2,wn:"Uniters",year:2016,type:"Toa",rarity:"Uncommon",pieces:167,price:"£18–38",chars:["Onua"]},
-  {id:"71311",name:"Kopaka and Melum — Unity Set",wave:2,wn:"Uniters",year:2016,type:"Combiner",rarity:"Rare",pieces:187,price:"£30–65",chars:["Kopaka","Melum"]},
+  {id:"71311",name:"Kopaka and Melum — Unity Set",wave:2,wn:"Uniters",year:2016,type:"Toa",rarity:"Rare",pieces:187,price:"£30–65",chars:["Kopaka","Melum"]},
   // Villain / Hunter
   {id:"71310",name:"Umarak the Hunter",wave:2,wn:"Uniters",year:2016,type:"Villain",rarity:"Uncommon",pieces:172,price:"£20–45",chars:["Umarak"]},
   // Summer wave
@@ -1002,7 +1000,7 @@ function legoInstrUrl(id) { return 'https://www.lego.com/en-gb/service/building-
 function rebrickableUrl(id) { return 'https://rebrickable.com/sets/' + id + '-1/'; }
 
 function rc(r) { return r==='Common'?'r-common':r==='Uncommon'?'r-uncommon':r==='Rare'?'r-rare':r==='Promotional'?'r-promo':'r-very-rare'; }
-function tc(t) { return {Toa:'t-toa',Protector:'t-protector',Villain:'t-villain',Creature:'t-creature',Combiner:'t-combiner',Accessory:'t-accessory'}[t]||'t-toa'; }
+function tc(t) { return {Toa:'t-toa',Protector:'t-protector',Villain:'t-villain',Creature:'t-creature',Accessory:'t-accessory'}[t]||'t-toa'; }
 
 function applyFilters() {
   const q  = document.getElementById('search').value.toLowerCase();
